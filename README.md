@@ -7,6 +7,8 @@
 
 Convert SDR images to Rec. 2100 PQ HDR PNGs in the browser. Written in TypeScript, `hdr-png` processes images locally and has no runtime dependencies.
 
+[Open the playground](https://hdr-png.ntnyq.dev) or run it locally with `pnpm play:dev` after `pnpm install`.
+
 ## Installation
 
 ```shell

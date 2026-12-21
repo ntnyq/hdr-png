@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": { "hdr-png": ["../src/index.ts"] },
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue", "*.config.ts"],
+  "exclude": ["dist", "node_modules"]
+}

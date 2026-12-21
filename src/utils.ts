@@ -51,7 +51,8 @@ function readCanvas(input: ImageBitmap | ImageData): ImageData {
   canvas.height = height
   const context = canvas.getContext('2d', { colorSpace: 'srgb' })
 
-  if (!context) {
+  // TypeScript 6 infers a wider context union for DOM and offscreen canvases.
+  if (!context || !('getImageData' in context)) {
     throw new Error('Could not create a 2D canvas context')
   }
 

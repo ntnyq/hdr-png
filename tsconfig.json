@@ -8,5 +8,6 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "skipLibCheck": true
-  }
+  },
+  "exclude": ["playground", "dist", "node_modules"]
 }
