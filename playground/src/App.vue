@@ -5,18 +5,18 @@ import { DEFAULT_PEAK, PQ_MAX, REFERENCE_WHITE } from '../../src/constants'
 import ImagePreview from './components/ImagePreview.vue'
 import { useConversion } from './composables/useConversion'
 
-const { file, source, preview, pending, size, mode, peak, failed } =
+const { file, source, preview, isPending, size, mode, peak, hasFailed } =
   useConversion()
 
-const output = computed(() => (pending.value ? '' : preview.value))
+const output = computed(() => (isPending.value ? '' : preview.value))
 const input = useTemplateRef('input')
 
 const name = computed(() => file.value?.name ?? 'alpenglow.webp')
 const display = matchMedia('(dynamic-range: high)')
-const hdr = ref(display.matches)
+const supportsHdr = ref(display.matches)
 
 function updateDisplay() {
-  hdr.value = display.matches
+  supportsHdr.value = display.matches
 }
 
 display.addEventListener('change', updateDisplay)
@@ -135,8 +135,8 @@ onUnmounted(() => {
       <ImagePreview
         :source="source"
         :preview="preview"
-        :pending="pending"
-        :failed="failed"
+        :is-pending="isPending"
+        :has-failed="hasFailed"
       />
     </section>
     <aside class="surface lg:w-76 xl:w-84 px-5 pb-5 md:px-6 md:pb-6">
@@ -244,7 +244,7 @@ onUnmounted(() => {
       >
       <span class="row-center"
         ><i class="i-lucide-monitor" />{{
-          hdr ? 'HDR display detected' : 'SDR display detected'
+          supportsHdr ? 'HDR display detected' : 'SDR display detected'
         }}</span
       >
     </footer>

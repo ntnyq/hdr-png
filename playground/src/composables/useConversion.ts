@@ -80,11 +80,11 @@ function usePreview() {
 export function useConversion() {
   const { file, source } = useSource()
   const preview = usePreview()
-  const pending = ref(true)
+  const isPending = ref(true)
   const size = ref(0)
   const mode = ref<HdrMode>(HDR_MODE.CONVERT)
   const peak = ref<number>(DEFAULT_PEAK)
-  const failed = ref(false)
+  const hasFailed = ref(false)
 
   watch(
     [file, mode, peak],
@@ -93,16 +93,16 @@ export function useConversion() {
         preview.value = ''
       }
 
-      pending.value = true
-      failed.value = false
+      isPending.value = true
+      hasFailed.value = false
       let worker: Worker | undefined
 
       const timer = window.setTimeout(() => {
         worker = startConversion(image, selected, nits, result => {
           preview.value = result ? URL.createObjectURL(result) : ''
           size.value = result?.size ?? 0
-          failed.value = !result
-          pending.value = false
+          hasFailed.value = !result
+          isPending.value = false
         })
       }, 120)
 
@@ -118,10 +118,10 @@ export function useConversion() {
     file,
     source,
     preview,
-    pending,
+    isPending,
     size,
     mode,
     peak,
-    failed,
+    hasFailed,
   }
 }

@@ -45,8 +45,8 @@ it.each([
     const conversion = scope.run(useConversion)!
 
     vi.runAllTimers()
-    expect(conversion.pending.value).toBe(false)
-    expect(conversion.failed.value).toBe(true)
+    expect(conversion.isPending.value).toBe(false)
+    expect(conversion.hasFailed.value).toBe(true)
     expect(conversion.preview.value).toBe('')
     expect(conversion.size.value).toBe(0)
     expect(terminate).toHaveBeenCalledTimes(terminations)
@@ -54,12 +54,12 @@ it.each([
     vi.stubGlobal('Worker', TestWorker)
     conversion.file.value = new File(['image'], 'retry.png')
     await nextTick()
-    expect(conversion.pending.value).toBe(true)
-    expect(conversion.failed.value).toBe(false)
+    expect(conversion.isPending.value).toBe(true)
+    expect(conversion.hasFailed.value).toBe(false)
     vi.runAllTimers()
     await nextTick()
-    expect(conversion.pending.value).toBe(false)
-    expect(conversion.failed.value).toBe(false)
+    expect(conversion.isPending.value).toBe(false)
+    expect(conversion.hasFailed.value).toBe(false)
     expect(conversion.preview.value).toMatch(/^blob:/)
     expect(conversion.size.value).toBe(3)
   },

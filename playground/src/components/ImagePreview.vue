@@ -4,8 +4,8 @@ import { computed, ref, useTemplateRef } from 'vue'
 const props = defineProps<{
   source: string
   preview: string
-  pending: boolean
-  failed: boolean
+  isPending: boolean
+  hasFailed: boolean
 }>()
 
 const VIEW_TYPE = {
@@ -22,13 +22,13 @@ const position = ref(50)
 const view = ref<ViewType>(VIEW_TYPE.COMPARE)
 const dimensions = ref('')
 
-const comparing = computed(() => view.value === VIEW_TYPE.COMPARE)
+const isComparing = computed(() => view.value === VIEW_TYPE.COMPARE)
 const split = computed(() => {
   if (!props.preview || view.value === VIEW_TYPE.SDR) {
     return 100
   }
 
-  return comparing.value ? position.value : 0
+  return isComparing.value ? position.value : 0
 })
 
 function measure(event: Event) {
@@ -81,24 +81,24 @@ const canExpand = document.fullscreenEnabled
         <b
           aria-hidden="true"
           class="image-tag left-4 motion-safe:transition-opacity"
-          :class="{ 'opacity-0': !comparing }"
+          :class="{ 'opacity-0': !isComparing }"
           >SDR</b
         >
         <b
           aria-hidden="true"
           class="image-tag right-4 motion-safe:transition-opacity"
-          :class="{ 'opacity-0': !comparing }"
+          :class="{ 'opacity-0': !isComparing }"
           >HDR</b
         >
         <input
-          v-if="comparing"
+          v-if="isComparing"
           v-model.number="position"
           type="range"
           aria-label="Compare SDR and HDR"
           class="peer image-layer z-1 cursor-ew-resize opacity-0"
         />
         <span
-          :class="{ 'opacity-0': !comparing }"
+          :class="{ 'opacity-0': !isComparing }"
           class="motion-safe:transition-opacity pointer-events-none absolute inset-y-0 left-[var(--split)] w-0.5 -translate-x-1/2 bg-white shadow-md row-center peer-focus-visible:[&>span]:ring-4"
         >
           <span
@@ -115,16 +115,16 @@ const canExpand = document.fullscreenEnabled
         leave-to-class="opacity-0"
       >
         <span
-          v-if="pending || failed"
+          v-if="isPending || hasFailed"
           role="status"
           class="image-tag row-center left-1/2 -translate-x-1/2 text-center pointer-events-none"
         >
           <i
-            v-if="pending"
+            v-if="isPending"
             class="i-lucide-loader-circle motion-safe:animate-spin"
           />
           {{
-            failed
+            hasFailed
               ? 'Conversion failed. Try another image or a browser with OffscreenCanvas support.'
               : 'Converting…'
           }}
