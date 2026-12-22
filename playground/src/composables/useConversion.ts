@@ -33,28 +33,36 @@ function startConversion(
   peakNits: number,
   finish: (result: Blob | null) => void,
 ) {
-  const worker = new Worker(new URL('../convert.worker.ts', import.meta.url), {
-    type: 'module',
-  })
+  let worker: Worker | undefined
 
   function complete(result: Blob | null) {
-    worker.terminate()
+    worker?.terminate()
     finish(result)
   }
 
-  worker.addEventListener('error', () => complete(null))
-  worker.addEventListener('message', ({ data }: MessageEvent<Blob | null>) =>
-    complete(data),
-  )
-  worker.postMessage(
-    {
-      image: image ?? new URL(sample, location.href).href,
-      options: { mode, peakNits },
-    },
-    [],
-  )
+  try {
+    worker = new Worker(new URL('../convert.worker.ts', import.meta.url), {
+      type: 'module',
+    })
 
-  return worker
+    worker.addEventListener('error', () => complete(null))
+    worker.addEventListener('message', ({ data }: MessageEvent<Blob | null>) =>
+      complete(data),
+    )
+    worker.postMessage(
+      {
+        image: image ?? new URL(sample, location.href).href,
+        options: { mode, peakNits },
+      },
+      [],
+    )
+
+    return worker
+  } catch {
+    complete(null)
+
+    return undefined
+  }
 }
 
 function usePreview() {
